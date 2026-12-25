@@ -1,39 +1,38 @@
 # VS ISHOWSPEED — Silent Development Build
 
-A Friday Night Funkin' mod project targeting the **official Android game** and its Polymod-based mod loader.
+Unofficial Friday Night Funkin' fan mod targeting the official game's Polymod mod loader on Android.
 
-## Current scope
+## Project status
 
-- Mod title: **VS ISHOWSPEED**
-- Version: **0.1.0-dev**
-- Audio: **none** (no instrumental, vocals, or sound effects)
-- Player: Boyfriend, using the Week 6 reference sheet supplied by the project owner
-- Opponent: IShowSpeed, using the custom 2D concept sheet supplied/generated during the project
-- Planned content: a VS week, a stage, character animations, and UI portraits
+**Part 1 complete: repository and character-data scaffold.**
+- Mod metadata: API compatibility baseline `0.8.0`, mod version `0.1.0`.
+- IShowSpeed character definition added at `data/characters/ishowspeed.json`.
+- Boyfriend will use the built-in official `bf` character for the first prototype.
+- Sprite atlas contract documented in `art/SPRITE_SPEC.md`.
+- GitHub Actions validates the JSON metadata and character definition.
 
-## Important status
+**Not playable yet.** The IShowSpeed PNG/XML atlas, a stage, a level, and a chart still need to be added and tested in the exact Android game version. No APK or installable `.fnfmod` has been built.
 
-This repository is currently a **mod scaffold**, not a finished or playable mod and not an APK. The supplied sprite sheets still need to be converted into clean transparent animation atlases with frame metadata and offsets. Character definitions, stage/level data, and an audio-free chart still need to be implemented and tested in the exact Android game version.
+## Scope
 
-The official game supports Polymod mods. The game itself loads the mod; this repository is not a fork or repackaged copy of the official game.
+- Opponent: IShowSpeed (custom 2D character).
+- Player: Boyfriend (built-in character for prototype; Week 6 reference sheet guides the intended visual style).
+- Audio: none in this development stage.
+- Planned: one VS week, an arena stage, character animations, UI portraits.
 
-## Planned asset pipeline
+## Development steps
 
-1. Slice the IShowSpeed sheet into idle and sing directions.
-2. Extract the correct Boyfriend Week 6 frames from the supplied reference.
-3. Clean backgrounds/transparency and normalize frame dimensions.
-4. Export Sparrow atlases (PNG + XML) and add character data.
-5. Add a silent chart/level and a stage.
-6. Validate loading on the official Android build before calling it playable.
+1. Repository, metadata, and character-data scaffold — complete.
+2. Prepare and validate the IShowSpeed Sparrow atlas (PNG + XML), then test the character in-game.
+3. Add stage and a silent chart/level.
+4. Package as a `.fnfmod` and test on the official Android build.
 
 ## References
 
-- [Official Funkin' modding documentation](https://funkincrew.github.io/funkin-modding-docs/)
-- [Polymod basic setup](https://github.com/FunkinCrew/polymod/blob/master/docs/docs/basic-setup.markdown)
+- [Official FNF modding docs — metadata](https://github.com/FunkinCrew/funkin-modding-docs/blob/main/src/01-fundamentals/01-01-the-metadata-file.md)
+- [Official FNF modding docs — creating a character](https://github.com/FunkinCrew/funkin-modding-docs/blob/main/src/03-custom-characters/03-02-creating-a-character.md)
+- [Official FNF modding docs — custom levels](https://github.com/FunkinCrew/funkin-modding-docs/blob/main/src/02-custom-songs-and-custom-levels/02-03-adding-a-custom-level.md)
 
-## Credits
+## Credits and permissions
 
-- Friday Night Funkin' is owned by The Funkin' Crew Inc.
-- IShowSpeed is a public figure; this is an unofficial fan project.
-- Boyfriend reference artwork is credited in the original sprite-sheet image. Preserve the original artist/ripper credits when distributing extracted assets.
-- Do not redistribute the reference sheets or extracted art unless their respective permissions allow it.
+Friday Night Funkin' and Boyfriend are the property of The Funkin' Crew Inc. IShowSpeed is a public figure. This is an unofficial fan project. Preserve credits and verify permissions for third-party art before distributing it. The user-provided Boyfriend reference sheet is not copied into this public repository.
