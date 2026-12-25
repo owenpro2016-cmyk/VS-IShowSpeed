@@ -1,53 +1,48 @@
 # VS ISHOWSPEED — Silent Development Build
 
-Unofficial Friday Night Funkin' fan mod targeting the official game's Polymod mod loader on Android.
+Unofficial Friday Night Funkin' fan mod targeting the official game's mod system on Android.
 
 ## Project status
 
-**Part 1 complete:** repository, metadata, and character-data scaffold.
+**Part 1:** repository, metadata, and character-data scaffold — complete.
 
-**Part 2 partially complete:** five IShowSpeed poses mapped to standard FNF animation names. Provisional Sparrow XML and extraction notes are committed, but the matching PNG atlas is still missing and the poses need cleanup. IShowSpeed is not yet loadable in-game.
+**Part 2:** IShowSpeed pose mapping and provisional XML — incomplete. The matching PNG atlas is missing, so Speed cannot render yet.
 
-**Part 3 is a data prototype:** Boyfriend uses the official built-in `bf` character ID, and a Speed Arena stage definition is included. The stage has no final art props yet and has not been tested in the Android game.
+**Part 3:** Boyfriend integration uses the built-in `bf` character ID. Speed Arena stage data exists as a prototype and has not been runtime-tested.
 
-**Part 4 complete as a chart/level data scaffold:** added the VS ISHOWSPEED week, SUIIIII metadata, and Easy/Normal/Hard chart note data. No audio files were added. The song is not confirmed playable: the game may require an instrumental file even when the chart and metadata exist.
+**Part 4:** VS week, SUIIIII metadata, and Easy/Normal/Hard chart data exist. No audio files are included. Audio-free song loading is unverified and may not be supported by the target build.
 
-## Scope
+**Part 5:** GitHub Actions source-packaging workflow and Android test checklist added. This creates a source ZIP artifact, **not an APK** and not a verified playable mod.
 
-- Opponent: IShowSpeed (custom 2D character, atlas pending).
-- Player: Boyfriend (official built-in character for the first prototype).
-- Stage: Speed Arena (empty-prop layout prototype).
-- Song: SUIIIII (chart data only).
-- Audio: none.
-- Planned: final character atlases, arena artwork, UI portraits, and Android validation.
-
-## Key files
+## Contents
 
 - `data/characters/ishowspeed.json` — IShowSpeed character definition scaffold.
-- `images/characters/ishowspeed.xml` — provisional frame map; matching PNG is not committed yet.
-- `data/stages/speedArena.json` — arena stage layout prototype.
-- `data/levels/vs-ishowspeed.json` — VS ISHOWSPEED week definition.
-- `data/songs/suiiiii/suiiiii-metadata.json` — song and character/stage metadata.
-- `data/songs/suiiiii/suiiiii-chart.json` — note chart for Easy, Normal, and Hard.
-- `art/ISHOWSPEED_ATLAS_NOTES.md` — Part 2 sprite notes.
-- `art/BOYFRIEND_STAGE_PLAN.md` — Part 3 decisions and validation notes.
+- `images/characters/ishowspeed.xml` — provisional frame map; matching PNG is missing.
+- `data/stages/speedArena.json` — Speed Arena stage prototype.
+- `data/levels/vs-ishowspeed.json` — VS week definition.
+- `data/songs/suiiiii/` — song metadata and chart-only data.
+- `.github/workflows/validate-mod.yml` — JSON/link validation.
+- `.github/workflows/package-mod.yml` — creates a source ZIP workflow artifact.
+- `ANDROID_TEST_CHECKLIST.md` — manual Android validation steps.
 
-## Development steps
+## Packaging
 
-1. Repository, metadata, and character-data scaffold — complete.
-2. Extract Speed poses and define Sparrow frame names — provisional; PNG upload and cleanup pending.
-3. Boyfriend integration and Speed Arena stage data — prototype; in-game validation pending.
-4. VS week, song metadata, and silent chart data — complete as data scaffold; audio-free runtime loading unverified.
-5. Package as a `.fnfmod` and test on the official Android build.
+GitHub Actions runs the source packaging workflow on pushes to `main`, on version tags, or manually via workflow dispatch. Download the artifact from the Actions run page.
 
-## Validation
+The package is currently expected to be **source-only** because the IShowSpeed PNG atlas has not been added. A source ZIP is not an installable APK or proof of in-game compatibility.
 
-GitHub Actions checks that the JSON files parse and that the week, stage, character IDs, and chart difficulties are linked consistently. Passing JSON checks does not prove that the game loads the assets or plays the song.
+## Remaining release blockers
+
+1. Add a clean transparent IShowSpeed Sparrow PNG atlas and validate it against the XML.
+2. Verify all character, stage, level, and chart schemas against the exact official Android build.
+3. Confirm whether a song can load without an instrumental audio file.
+4. Perform an actual Android install and gameplay test.
+5. Only then decide whether an APK is necessary or whether the official mod loader can load the mod folder.
 
 ## References
 
 - [Official FNF modding documentation](https://funkincrew.github.io/funkin-modding-docs/)
-- [Official game asset examples](https://github.com/FunkinCrew/funkin.assets)
+- [Official game assets](https://github.com/FunkinCrew/funkin.assets)
 
 ## Credits and permissions
 
