@@ -6,31 +6,39 @@ Unofficial Friday Night Funkin' fan mod targeting the official game's Polymod mo
 
 **Part 1 complete:** repository, metadata, and character-data scaffold.
 
-**Part 2 partially complete:** five IShowSpeed poses were mapped to the standard FNF animation names. A provisional Sparrow XML frame map and extraction notes were committed. The corresponding PNG atlas is not in the repository yet, and the extracted frames need better cleanup and higher resolution. This is not yet a loadable character.
+**Part 2 partially complete:** five IShowSpeed poses mapped to standard FNF animation names. Provisional Sparrow XML and extraction notes are committed, but the matching PNG atlas is still missing and the poses need cleanup. IShowSpeed is not yet loadable in-game.
+
+**Part 3 complete as a data prototype:** Boyfriend uses the official built-in `bf` character ID, and a custom `Speed Arena` stage JSON has been added. The stage currently uses solid-color placeholder props, not final stadium artwork. It has not yet been tested inside the Android game.
 
 ## Scope
 
-- Opponent: IShowSpeed (custom 2D character).
-- Player: Boyfriend (built-in official character for the first prototype; supplied Week 6 sheet is the visual reference).
-- Audio: none in this development stage.
-- Planned: one VS week, an arena stage, character animations, UI portraits.
+- Opponent: IShowSpeed (custom 2D character, atlas pending).
+- Player: Boyfriend (official built-in character for the first prototype; supplied Week 6 sheet is a visual reference only).
+- Stage: Speed Arena (solid-color layout prototype).
+- Audio: none.
+- Planned: one VS week, final arena art, character animations, UI portraits, silent chart.
 
 ## Development steps
 
 1. Repository, metadata, and character-data scaffold — complete.
-2. Extract Speed poses and define Sparrow frame names — provisional; PNG upload and cleanup still blocked.
-3. Add a stage and a silent chart/level.
-4. Package as a `.fnfmod` and test on the official Android build.
+2. Extract Speed poses and define Sparrow frame names — provisional; PNG upload and cleanup pending.
+3. Boyfriend integration and Speed Arena stage data — prototype complete; in-game visual validation pending.
+4. Add a silent chart/level referencing `speedArena`, `bf`, and `ishowspeed`.
+5. Package as a `.fnfmod` and test on the official Android build.
 
-## Asset notes
+## Key files
 
-See [Part 2 atlas notes](art/ISHOWSPEED_ATLAS_NOTES.md) for exact pose mapping, current limitations, and remaining cleanup. The XML file is provisional and must be checked against the final PNG before use.
+- `data/characters/ishowspeed.json` — IShowSpeed character definition scaffold.
+- `images/characters/ishowspeed.xml` — provisional frame map; matching PNG is not committed yet.
+- `data/stages/speedArena.json` — arena stage layout prototype.
+- `art/ISHOWSPEED_ATLAS_NOTES.md` — Part 2 sprite notes.
+- `art/BOYFRIEND_STAGE_PLAN.md` — Part 3 decisions and validation notes.
 
 ## References
 
-- [Official FNF modding docs — character assets](https://funkincrew.github.io/funkin-modding-docs/03-custom-characters/03-01-character-assets.html)
+- [Official FNF modding docs — creating a stage](https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html)
+- [Official FNF modding docs — using a stage in a song](https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-02-using-a-stage-in-a-song.html)
 - [Official FNF modding docs — creating a character](https://funkincrew.github.io/funkin-modding-docs/03-custom-characters/03-02-creating-a-character.html)
-- [Official FNF modding docs — metadata](https://github.com/FunkinCrew/funkin-modding-docs/blob/main/src/01-fundamentals/01-01-the-metadata-file.md)
 
 ## Credits and permissions
 
