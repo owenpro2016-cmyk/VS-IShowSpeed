@@ -1,0 +1,40 @@
+{
+  "version": "2.2.4",
+  "songName": "SUIIIII",
+  "artist": "Unassigned",
+  "charter": "VS ISHOWSPEED Team",
+  "offsets": {},
+  "playData": {
+    "difficulties": [
+      "easy",
+      "normal",
+      "hard"
+    ],
+    "characters": {
+      "player": "bf",
+      "girlfriend": "gf",
+      "opponent": "ishowspeed"
+    },
+    "stage": "speedArena",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 1,
+      "normal": 2,
+      "hard": 3
+    }
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.x",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 120,
+      "bt": [
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  ]
+}
