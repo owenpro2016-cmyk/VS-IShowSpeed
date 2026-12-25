@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "name": "IShowSpeed",
+  "renderType": "sparrow",
+  "assetPath": "characters/ishowspeed",
+  "flipX": true,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Speed Idle"
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Speed Left"
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Speed Down"
+    },
+    {
+      "name": "singUP",
+      "prefix": "Speed Up"
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Speed Right"
+    }
+  ]
+}
