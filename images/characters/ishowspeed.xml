@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TextureAtlas imagePath="ishowspeed.png" width="160" height="40">
+  <SubTexture name="Speed Idle0000" x="0" y="0" width="32" height="40"/>
+  <SubTexture name="Speed Sing LEFT0000" x="32" y="0" width="32" height="40"/>
+  <SubTexture name="Speed Sing DOWN0000" x="64" y="0" width="32" height="40"/>
+  <SubTexture name="Speed Sing UP0000" x="96" y="0" width="32" height="40"/>
+  <SubTexture name="Speed Sing RIGHT0000" x="128" y="0" width="32" height="40"/>
+</TextureAtlas>
