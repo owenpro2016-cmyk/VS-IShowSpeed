@@ -1,0 +1,40 @@
+name: Validate mod data
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate JSON files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          paths = [Path("_polymod_meta.json"), Path("data/characters/ishowspeed.json")]
+          for path in paths:
+              with path.open(encoding="utf-8") as f:
+                  data = json.load(f)
+              print(f"Valid JSON: {path}")
+
+          meta = json.loads(Path("_polymod_meta.json").read_text(encoding="utf-8"))
+          assert meta["title"] == "VS ISHOWSPEED"
+          assert meta["api_version"].startswith("0.8.")
+          assert meta["mod_version"] == "0.1.0"
+
+          speed = json.loads(Path("data/characters/ishowspeed.json").read_text(encoding="utf-8"))
+          assert speed["renderType"] == "sparrow"
+          assert speed["assetPath"] == "characters/ishowspeed"
+          names = {a["name"] for a in speed["animations"]}
+          assert {"idle", "singLEFT", "singDOWN", "singUP", "singRIGHT"} <= names
+          print("Mod metadata and IShowSpeed character definition validated.")
+          PY
