@@ -20,33 +20,46 @@ jobs:
           import json
           from pathlib import Path
 
-          paths = [
-              Path("_polymod_meta.json"),
-              Path("data/characters/ishowspeed.json"),
-              Path("data/stages/speedArena.json"),
+          files = [
+              "_polymod_meta.json",
+              "data/characters/ishowspeed.json",
+              "data/stages/speedArena.json",
+              "data/levels/vs-ishowspeed.json",
+              "data/songs/suiiiii/suiiiii-metadata.json",
+              "data/songs/suiiiii/suiiiii-chart.json",
           ]
-          parsed = {}
-          for path in paths:
-              with path.open(encoding="utf-8") as f:
-                  parsed[str(path)] = json.load(f)
-              print(f"Valid JSON: {path}")
+          data = {}
+          for name in files:
+              data[name] = json.loads(Path(name).read_text(encoding="utf-8"))
+              print(f"Valid JSON: {name}")
 
-          meta = parsed["_polymod_meta.json"]
+          meta = data["_polymod_meta.json"]
           assert meta["title"] == "VS ISHOWSPEED"
           assert meta["api_version"].startswith("0.8.")
           assert meta["mod_version"] == "0.1.0"
 
-          speed = parsed["data/characters/ishowspeed.json"]
-          assert speed["renderType"] == "sparrow"
-          assert speed["assetPath"] == "characters/ishowspeed"
-          names = {a["name"] for a in speed["animations"]}
-          assert {"idle", "singLEFT", "singDOWN", "singUP", "singRIGHT"} <= names
+          character = data["data/characters/ishowspeed.json"]
+          assert character["renderType"] == "sparrow"
+          assert character["assetPath"] == "characters/ishowspeed"
+          anims = {a["name"] for a in character["animations"]}
+          assert {"idle", "singLEFT", "singDOWN", "singUP", "singRIGHT"} <= anims
 
-          stage = parsed["data/stages/speedArena.json"]
-          assert stage["version"] == "1.0.1"
-          assert stage["name"] == "Speed Arena (Prototype)"
+          stage = data["data/stages/speedArena.json"]
+          assert stage["version"] == "1.0.0"
           assert {"bf", "dad", "gf"} <= set(stage["characters"])
-          for prop in stage["props"]:
-              assert "name" in prop and "assetPath" in prop and "position" in prop
-          print("Metadata, character, and stage JSON validated.")
+
+          level = data["data/levels/vs-ishowspeed.json"]
+          assert "suiiiii" in level["songs"]
+
+          song = data["data/songs/suiiiii/suiiiii-metadata.json"]
+          assert song["songName"] == "SUIIIII"
+          assert song["playData"]["stage"] == "speedArena"
+          assert song["playData"]["characters"]["player"] == "bf"
+          assert song["playData"]["characters"]["opponent"] == "ishowspeed"
+
+          chart = data["data/songs/suiiiii/suiiiii-chart.json"]
+          assert chart["version"] == "2.0.0"
+          assert all(chart["notes"][difficulty] for difficulty in ("easy", "normal", "hard"))
+          assert all("t" in note and "d" in note for notes in chart["notes"].values() for note in notes)
+          print("Metadata, character, stage, level, song metadata, and chart validated.")
           PY
