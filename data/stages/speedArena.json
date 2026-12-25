@@ -1,82 +1,14 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.0",
   "name": "Speed Arena (Prototype)",
+  "directory": "week1",
   "cameraZoom": 0.9,
-  "props": [
-    {
-      "name": "arenaSky",
-      "assetPath": "#20204A",
-      "zIndex": 0,
-      "position": [
-        -900,
-        -600
-      ],
-      "scale": [
-        3.2,
-        2.2
-      ],
-      "scroll": [
-        0.1,
-        0.1
-      ]
-    },
-    {
-      "name": "arenaCrowd",
-      "assetPath": "#4A286D",
-      "zIndex": 10,
-      "position": [
-        -900,
-        430
-      ],
-      "scale": [
-        3.2,
-        1
-      ],
-      "scroll": [
-        0.35,
-        0.35
-      ]
-    },
-    {
-      "name": "arenaFloor",
-      "assetPath": "#292B35",
-      "zIndex": 20,
-      "position": [
-        -900,
-        780
-      ],
-      "scale": [
-        3.2,
-        0.9
-      ],
-      "scroll": [
-        1,
-        1
-      ]
-    },
-    {
-      "name": "arenaRing",
-      "assetPath": "#E52D55",
-      "zIndex": 30,
-      "position": [
-        -100,
-        560
-      ],
-      "scale": [
-        2.2,
-        0.035
-      ],
-      "scroll": [
-        1,
-        1
-      ]
-    }
-  ],
+  "props": [],
   "characters": {
     "bf": {
       "zIndex": 300,
       "position": [
-        990,
+        989.5,
         885
       ],
       "cameraOffsets": [
