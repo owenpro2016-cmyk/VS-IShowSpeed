@@ -1,13 +1,13 @@
 {
   "title": "VS ISHOWSPEED",
-  "description": "Silent development build: IShowSpeed vs Boyfriend. No audio included.",
+  "description": "Unofficial silent VS mod: IShowSpeed vs Boyfriend. No music or sound effects in the current development build.",
   "contributors": [
     {
       "name": "owenpro2016-cmyk",
       "role": "Project owner and developer"
     }
   ],
-  "api_version": "0.8.4",
+  "api_version": "0.8.0",
   "mod_version": "0.1.0",
   "license": "Apache-2.0"
 }
