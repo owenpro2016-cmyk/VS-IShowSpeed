@@ -1,0 +1,81 @@
+name: Package VS ISHOWSPEED
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate project JSON
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          paths = [
+              "_polymod_meta.json",
+              "data/characters/ishowspeed.json",
+              "data/stages/speedArena.json",
+              "data/levels/vs-ishowspeed.json",
+              "data/songs/suiiiii/suiiiii-metadata.json",
+              "data/songs/suiiiii/suiiiii-chart.json",
+          ]
+          for path in paths:
+              json.loads(Path(path).read_text(encoding="utf-8"))
+              print(f"OK: {path}")
+          print("JSON syntax validation passed.")
+          PY
+
+      - name: Check required runtime assets
+        id: assets
+        run: |
+          missing=0
+          for f in images/characters/ishowspeed.png images/characters/ishowspeed.xml; do
+            if [ ! -s "$f" ]; then
+              echo "MISSING: $f"
+              missing=1
+            else
+              echo "FOUND: $f"
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "Playable character atlas is incomplete; this is a source package only."
+            echo "package_status=source-only" >> "$GITHUB_OUTPUT"
+          else
+            echo "package_status=assets-present-unverified" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create source package
+        run: |
+          mkdir -p dist/VS-IShowSpeed
+          cp -r _polymod_meta.json data images art README.md dist/VS-IShowSpeed/
+          cd dist
+          zip -qr VS-IShowSpeed-source.zip VS-IShowSpeed
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VS-IShowSpeed-source-package
+          path: dist/VS-IShowSpeed-source.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish package status
+        run: |
+          echo "Package created as a source ZIP artifact."
+          echo "This workflow does not build or sign an Android APK."
+          echo "A source ZIP is not proof of runtime compatibility."
