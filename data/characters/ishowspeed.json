@@ -7,23 +7,55 @@
   "animations": [
     {
       "name": "idle",
-      "prefix": "Speed Idle"
+      "prefix": "Speed Idle",
+      "frameRate": 1,
+      "looped": true,
+      "offsets": [
+        0,
+        0
+      ]
     },
     {
       "name": "singLEFT",
-      "prefix": "Speed Left"
+      "prefix": "Speed Sing LEFT",
+      "frameRate": 1,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
     },
     {
       "name": "singDOWN",
-      "prefix": "Speed Down"
+      "prefix": "Speed Sing DOWN",
+      "frameRate": 1,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
     },
     {
       "name": "singUP",
-      "prefix": "Speed Up"
+      "prefix": "Speed Sing UP",
+      "frameRate": 1,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
     },
     {
       "name": "singRIGHT",
-      "prefix": "Speed Right"
+      "prefix": "Speed Sing RIGHT",
+      "frameRate": 1,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
     }
-  ]
+  ],
+  "startingAnimation": "idle",
+  "singTime": 8
 }
