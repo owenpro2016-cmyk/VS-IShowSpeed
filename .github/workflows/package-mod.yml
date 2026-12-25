@@ -3,6 +3,7 @@ name: Package VS ISHOWSPEED
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     tags:
       - "v*"
 
