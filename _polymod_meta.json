@@ -1,0 +1,13 @@
+{
+  "title": "VS ISHOWSPEED",
+  "description": "Silent development build: IShowSpeed vs Boyfriend. No audio included.",
+  "contributors": [
+    {
+      "name": "owenpro2016-cmyk",
+      "role": "Project owner and developer"
+    }
+  ],
+  "api_version": "0.8.4",
+  "mod_version": "0.1.0",
+  "license": "Apache-2.0"
+}
